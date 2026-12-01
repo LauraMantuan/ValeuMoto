@@ -14,7 +14,7 @@ export default function LayoutTabs() {
       }}
     >
       <Tabs.Screen
-        name="index"
+        name="mapa"
         options={{
           title: 'Mapa',
           tabBarIcon: ({ color, size }) => (

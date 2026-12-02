@@ -1,6 +1,7 @@
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect} from "expo-router";
 import {
   Image,
   ScrollView,
@@ -185,24 +186,30 @@ export default function Mapa() {
   const [destino, setDestino] = useState<Destino | null>(null);
   const [rotaSelecionada, setRotaSelecionada] = useState<string | null>(null);
   const [pesquisa, setPesquisa] = useState('');
-  const [saldoAtual, setSaldoAtual] = useState(0);
+  const [saldoAtual, setSaldo] = useState(0);
+  const [email, setEmail] = useState("");
 
-  useEffect(() => {
-    async function carregarDados() {
-      try {
-        const emailUsuario = await AsyncStorage.getItem('@usuario_email');
+  useFocusEffect(
+    useCallback(() => {
+      carregarDados();
+    }, [])
+  )
 
-        if (emailUsuario) {
-          const saldo = await AsyncStorage.getItem(`@saldo_${emailUsuario}`);
-          setSaldoAtual(saldo ? parseFloat(saldo) : 0);
-        }
-      } catch (error) {
-        console.error('Erro ao carregar dados:', error);
+  async function carregarDados() {
+    const emailSalvo = await AsyncStorage.getItem("@usuario_email");
+
+    if (emailSalvo) {
+      setEmail(emailSalvo);
+      const saldoSalvo = await AsyncStorage.getItem(`@saldo_${emailSalvo}`);
+      if (saldoSalvo !== null) {
+        setSaldo(parseFloat(saldoSalvo));
+      } else {
+        setSaldo(0.0);
       }
+    } else {
+      setEmail("");
     }
-
-    carregarDados();
-  }, []);
+  }
 
   function abrirDestino(novoDestino: Destino) {
     setDestino(novoDestino);

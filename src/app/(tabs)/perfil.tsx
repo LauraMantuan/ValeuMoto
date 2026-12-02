@@ -9,9 +9,6 @@ export default function Perfil() {
   const [nome, setNome] = useState("");
   const [saldo, setSaldo] = useState(0.0);
 
-  useEffect(() => {
-    carregarDados();
-  }, []);
 
   useFocusEffect(
     useCallback(() => {
